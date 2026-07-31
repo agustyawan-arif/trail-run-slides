@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { PresentationProvider, usePresentation } from './PresentationContext';
 import { slides } from '@/data/slides';
 import { AnimatePresence, motion } from 'framer-motion';
