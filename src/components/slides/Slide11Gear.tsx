@@ -20,7 +20,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       if (step < totalSteps) {
         e.stopPropagation();
         setStep(prev => {
-          setManualPhoto(null); // Reset manual override to auto-switch photo!
+          setManualPhoto(null);
           return prev + 1;
         });
       }
@@ -29,7 +29,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       if (step > 0) {
         e.stopPropagation();
         setStep(prev => {
-          setManualPhoto(null); // Reset manual override to auto-switch photo!
+          setManualPhoto(null);
           return prev - 1;
         });
       }
@@ -41,109 +41,131 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     {
       id: 1,
       photo: 'A' as const,
+      side: 'left' as const,
       sectionTag: "GAMBAR A (1/7)",
       name: "Hydration Vest",
       desc: "Rompi lari khusus yang menempel ketat di badan agar air & perlengkapan tidak bergoncang saat lari.",
       pin: { x: 22, y: 52 },
-      cardAnchor: { x: 22, y: 79 }, // Straight down to card top edge
+      cardY: 38,
+      anchorY: 50,
     },
     {
       id: 2,
       photo: 'A' as const,
+      side: 'left' as const,
       sectionTag: "GAMBAR A (2/7)",
       name: "Soft Flasks (Botol Lunak)",
       desc: "Botol elastis yang menyusut saat air diminum, menghilangkan bunyi kocokan air di punggung.",
       pin: { x: 52, y: 22 },
-      cardAnchor: { x: 30, y: 79 },
+      cardY: 10,
+      anchorY: 22, // Line points directly to Soft Flasks card center-right at y:22%
     },
     {
       id: 3,
       photo: 'A' as const,
+      side: 'left' as const,
       sectionTag: "GAMBAR A (3/7)",
       name: "Headlamp (Senter Kepala)",
       desc: "Senter kepala penerang wajib untuk lari malam hari atau dini hari sebelum matahari terbit.",
       pin: { x: 41, y: 45 },
-      cardAnchor: { x: 28, y: 79 },
+      cardY: 30,
+      anchorY: 42,
     },
     {
       id: 4,
       photo: 'A' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR A (4/7)",
       name: "GPS Smartwatch",
       desc: "Jam tangan GPS khusus untuk melacak rute GPX navigasi, pace, elevasi, & ritme jantung.",
       pin: { x: 84, y: 34 },
-      cardAnchor: { x: 38, y: 79 }, // Touches top-right corner of card
+      cardY: 18,
+      anchorY: 30,
     },
     {
       id: 5,
       photo: 'A' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR A (5/7)",
       name: "Mandatory Safety Kit",
       desc: "Kit keselamatan wajib race: Emergency blanket (selimut foil), P3K 12-in-1, HP, & peluit darurat.",
       pin: { x: 68, y: 52 },
-      cardAnchor: { x: 38, y: 79 }, // Touches top-right corner of card
+      cardY: 38,
+      anchorY: 50,
     },
     {
       id: 6,
       photo: 'A' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR A (6/7)",
       name: "Nutrition: Gels & Energy Bar",
       desc: "Asupan karbohidrat cepat serap (Strive Energy Bar & EJ Sport Gel) dikonsumsi rutin setiap 30–45 menit.",
       pin: { x: 74, y: 28 },
-      cardAnchor: { x: 38, y: 79 },
+      cardY: 12,
+      anchorY: 24,
     },
     {
       id: 7,
       photo: 'A' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR A (7/7)",
       name: "Windbreaker Jacket (Jaket Angin)",
       desc: "Jaket pelindung angin & suhu dingin di puncak gunung yang sangat ringan & muat dilipat kecil.",
       pin: { x: 60, y: 82 },
-      cardAnchor: { x: 38, y: 86 }, // Touches right edge of card
+      cardY: 60,
+      anchorY: 72,
     },
 
     // === GAMBAR B (Setup B: Steps 8 - 11) ===
     {
       id: 8,
       photo: 'B' as const,
+      side: 'left' as const,
       sectionTag: "GAMBAR B (1/4)",
       name: "Trekking Poles (Tongkat Gunung)",
       desc: "Memindahkan beban dari otot paha ke lengan, menghemat tenaga hingga 25% di tanjakan curam.",
       pin: { x: 18, y: 68 },
-      cardAnchor: { x: 18, y: 79 },
+      cardY: 52,
+      anchorY: 64,
     },
     {
       id: 9,
       photo: 'B' as const,
+      side: 'left' as const,
       sectionTag: "GAMBAR B (2/4)",
       name: "Running Belt & Storage",
       desc: "Sabuk lari elastis untuk menyimpan HP, nutrisi ekstra, atau trekking poles yang dilipat.",
       pin: { x: 32, y: 68 },
-      cardAnchor: { x: 32, y: 79 },
+      cardY: 52,
+      anchorY: 64,
     },
     {
       id: 10,
       photo: 'B' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR B (3/4)",
       name: "Extra Hydration & Electrolytes",
       desc: "Soft flask cadangan, Himalaya Salt Candy, & Pocari Sweat powder untuk mencegah kram otot.",
       pin: { x: 82, y: 72 },
-      cardAnchor: { x: 38, y: 84 },
+      cardY: 55,
+      anchorY: 67,
     },
     {
       id: 11,
       photo: 'B' as const,
+      side: 'right' as const,
       sectionTag: "GAMBAR B (4/4)",
       name: "Topi Trail & Sarung Tangan",
       desc: "Topi trail anti-panas dengan ventilasi breathability tinggi + sarung tangan pelindung vegetasi.",
       pin: { x: 52, y: 48 },
-      cardAnchor: { x: 34, y: 79 },
+      cardY: 35,
+      anchorY: 47,
     },
   ];
 
   const currentItem = step > 0 ? gearItems[step - 1] : null;
 
-  // Automatically follow the step's photo (or use manual button click if set)
+  // Automatically follow step's photo or manual toggle
   const activePhoto = manualPhoto 
     ? manualPhoto 
     : currentItem 
@@ -154,7 +176,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     <div className="flex flex-col h-full w-full">
       <SlideHeader 
         title={slide.title || "Perlengkapan Trail Running"} 
-        subtitle={slide.subtitle || "Penjelasan detail Gambar 1 (Setup A) & Gambar 2 (Setup B)"}
+        subtitle={slide.subtitle || "Inspeksi detail Gambar 1 (Setup A) & Gambar 2 (Setup B)"}
       />
 
       <div className="flex-1 mt-3 relative bg-near-black border border-white/20 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
@@ -196,96 +218,21 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
           </div>
         </div>
 
-        {/* Main Photo Viewport with Aspect-Ratio Preserving 4:3 Container */}
-        <div className="flex-1 relative overflow-hidden bg-[#0d0d0f] flex items-center justify-center p-3">
+        {/* 3-Column Viewport: Dynamic Left Sidebar | Center 4:3 Photo | Dynamic Right Sidebar */}
+        <div className="flex-1 relative overflow-hidden bg-[#0d0d0f] flex items-center justify-between p-4 md:p-6">
           
-          {/* 4:3 Aspect Container matching exact 1448x1086 photo resolution */}
-          <div className="relative aspect-[4/3] h-full max-w-full max-h-full rounded-xl overflow-hidden shadow-2xl flex items-center justify-center border border-white/10">
-            <motion.img
-              src="/assets/photos/gear-layout-a.png"
-              alt="Gear Layout Setup A"
-              initial={false}
-              animate={{
-                opacity: activePhoto === 'A' ? 1 : 0,
-                scale: activePhoto === 'A' ? 1 : 1.02,
-              }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <motion.img
-              src="/assets/photos/gear-layout-b.png"
-              alt="Gear Layout Setup B"
-              initial={false}
-              animate={{
-                opacity: activePhoto === 'B' ? 1 : 0,
-                scale: activePhoto === 'B' ? 1 : 1.02,
-              }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-
-            {/* SVG Connecting Line Layer (Same Implementation as Slide 16 ITRA) */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none z-20">
-              <AnimatePresence>
-                {currentItem && currentItem.photo === activePhoto && (
-                  <g key={`line-${currentItem.id}-${activePhoto}`}>
-                    {/* Dashed Connecting Line */}
-                    <motion.line
-                      x1={`${currentItem.pin.x}%`}
-                      y1={`${currentItem.pin.y}%`}
-                      x2={`${currentItem.cardAnchor.x}%`}
-                      y2={`${currentItem.cardAnchor.y}%`}
-                      stroke="var(--color-sunrise, #f28c52)"
-                      strokeWidth="2"
-                      strokeDasharray="4 4"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                    />
-                    {/* End Target Dot on Card Anchor */}
-                    <motion.circle
-                      cx={`${currentItem.cardAnchor.x}%`}
-                      cy={`${currentItem.cardAnchor.y}%`}
-                      r="4"
-                      fill="var(--color-sunrise, #f28c52)"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                  </g>
-                )}
-              </AnimatePresence>
-            </svg>
-
-            {/* Active Gear Pulsing Target Pin Marker */}
-            {currentItem && currentItem.photo === activePhoto && (
-              <motion.div
-                key={`${currentItem.id}-${activePhoto}`}
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-                style={{ left: `${currentItem.pin.x}%`, top: `${currentItem.pin.y}%` }}
-              >
-                <span className="relative flex h-8 w-8 items-center justify-center">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunrise opacity-75" />
-                  <span className="relative inline-flex rounded-full h-4 w-4 bg-sunrise border-2 border-near-black shadow-xl" />
-                </span>
-              </motion.div>
-            )}
-
-            {/* Floating Gear Explanation Card Fixed at Bottom-Left Corner (Anchor Top Y = 79%) */}
+          {/* LEFT SIDEBAR AREA (Dynamic Height Floating Card) */}
+          <div className="w-[280px] lg:w-[340px] flex-shrink-0 z-40 relative h-full pointer-events-auto">
             <AnimatePresence mode="wait">
-              {currentItem ? (
+              {currentItem && currentItem.side === 'left' && (
                 <motion.div
-                  key={currentItem.id}
-                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  style={{ left: "3%", bottom: "3%" }}
-                  className="absolute z-40 bg-near-black/95 border-2 border-sunrise p-5 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl w-[350px] md:w-[380px]"
+                  key={`left-${currentItem.id}`}
+                  initial={{ opacity: 0, x: -20, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -15, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ top: `${currentItem.cardY}%` }}
+                  className="absolute left-0 bg-near-black/95 border-2 border-sunrise p-5 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl w-full"
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="px-2.5 py-0.5 rounded-full bg-sunrise/20 border border-sunrise/40 text-sunrise font-mono text-[11px] font-semibold">
@@ -296,21 +243,102 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                     </span>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-1.5">
+                  <h3 className="text-xl font-display font-bold text-white mb-1.5">
                     {currentItem.name}
                   </h3>
 
-                  <p className="text-xs md:text-sm text-warm-white font-sans leading-relaxed">
+                  <p className="text-xs text-warm-white font-sans leading-relaxed">
                     {currentItem.desc}
                   </p>
                 </motion.div>
-              ) : (
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* CENTER 4:3 PHOTO FRAME (100% UNCOVERED & VISIBLE) */}
+          <div className="relative aspect-[4/3] h-full max-w-[calc(100%-600px)] max-h-full rounded-xl overflow-visible shadow-2xl flex items-center justify-center border border-white/10 flex-shrink-0">
+            <motion.img
+              src="/assets/photos/gear-layout-a.png"
+              alt="Gear Layout Setup A"
+              initial={false}
+              animate={{
+                opacity: activePhoto === 'A' ? 1 : 0,
+                scale: activePhoto === 'A' ? 1 : 1.02,
+              }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover rounded-xl"
+            />
+            <motion.img
+              src="/assets/photos/gear-layout-b.png"
+              alt="Gear Layout Setup B"
+              initial={false}
+              animate={{
+                opacity: activePhoto === 'B' ? 1 : 0,
+                scale: activePhoto === 'B' ? 1 : 1.02,
+              }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover rounded-xl"
+            />
+
+            {/* SVG Connecting Lines — pixel-space, no AnimatePresence (instant swap, zero ghost lag) */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible">
+              {currentItem && currentItem.photo === activePhoto && (
+                <g key={`svg-line-${currentItem.id}-${activePhoto}`}>
+                  <motion.line
+                    x1={`${currentItem.pin.x}%`}
+                    y1={`${currentItem.pin.y}%`}
+                    x2={`${currentItem.side === 'left' ? -15 : 115}%`}
+                    y2={`${currentItem.anchorY}%`}
+                    stroke="var(--color-sunrise)"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  />
+                  <motion.circle
+                    cx={`${currentItem.side === 'left' ? -15 : 115}%`}
+                    cy={`${currentItem.anchorY}%`}
+                    r="4"
+                    fill="var(--color-sunrise)"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.15 }}
+                  />
+                </g>
+              )}
+            </svg>
+
+            {/* Active Gear Pulsing Target Pin Marker — instant swap matching ITRA style */}
+            {gearItems.map((item, i) => {
+              const isCurrent = step === i + 1 && item.photo === activePhoto;
+              if (!isCurrent) return null;
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 350, damping: 22 }}
+                  className="absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                  style={{ left: `${item.pin.x}%`, top: `${item.pin.y}%` }}
+                >
+                  <span className="relative flex h-6 w-6 items-center justify-center">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunrise opacity-75" />
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-sunrise border-2 border-near-black shadow-xl" />
+                  </span>
+                </motion.div>
+              );
+            })}
+
+            {/* Introductory Card when step === 0 */}
+            <AnimatePresence>
+              {step === 0 && (
                 <motion.div
                   key="gear-intro"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 bg-near-black/90 border border-white/20 px-6 py-3 rounded-2xl shadow-2xl backdrop-blur-xl flex items-center gap-4 max-w-lg text-center"
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 z-40 bg-near-black/90 border border-white/20 px-6 py-3 rounded-2xl shadow-2xl backdrop-blur-xl flex items-center gap-4 max-w-lg text-center pointer-events-none"
                 >
                   <div className="w-9 h-9 rounded-xl bg-sunrise/10 border border-sunrise/30 flex items-center justify-center text-sunrise text-base font-mono font-bold flex-shrink-0">
                     🎒
@@ -320,13 +348,46 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                       Anatomi Perlengkapan Trail Running
                     </h4>
                     <p className="text-[11px] text-stone">
-                      Tekan Next untuk mulai inspeksi Gambar 1 (Step 1–7), lalu otomatis berpindah ke Gambar 2 (Step 8–11).
+                      Tekan Next untuk mulai inspeksi Gambar 1 (Step 1–7), lalu Gambar 2 (Step 8–11).
                     </p>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
+          </div>
 
+          {/* RIGHT SIDEBAR AREA (Dynamic Height Floating Card) */}
+          <div className="w-[280px] lg:w-[340px] flex-shrink-0 z-40 relative h-full pointer-events-auto">
+            <AnimatePresence mode="wait">
+              {currentItem && currentItem.side === 'right' && (
+                <motion.div
+                  key={`right-${currentItem.id}`}
+                  initial={{ opacity: 0, x: 20, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 15, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
+                  style={{ top: `${currentItem.cardY}%` }}
+                  className="absolute right-0 bg-near-black/95 border-2 border-sunrise p-5 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl w-full"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-sunrise/20 border border-sunrise/40 text-sunrise font-mono text-[11px] font-semibold">
+                      {currentItem.sectionTag}
+                    </span>
+                    <span className="text-stone text-[11px] font-mono">
+                      Item {step} dari {totalSteps}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl font-display font-bold text-white mb-1.5">
+                    {currentItem.name}
+                  </h3>
+
+                  <p className="text-xs text-warm-white font-sans leading-relaxed">
+                    {currentItem.desc}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
         </div>
