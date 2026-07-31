@@ -1,0 +1,30 @@
+{
+  "semanggi": [
+    { "distance": 0, "elevation": 0 },
+    { "distance": 5, "elevation": 10 },
+    { "distance": 10, "elevation": 5 },
+    { "distance": 18, "elevation": 0 }
+  ],
+  "cisadon": [
+    { "distance": 0, "elevation": 0 },
+    { "distance": 3, "elevation": 300 },
+    { "distance": 7, "elevation": 600 },
+    { "distance": 10, "elevation": 200 },
+    { "distance": 14.3, "elevation": 0 }
+  ],
+  "jayagiri": [
+    { "distance": 0, "elevation": 0 },
+    { "distance": 5, "elevation": 800 },
+    { "distance": 10, "elevation": 1200 },
+    { "distance": 15, "elevation": 900 },
+    { "distance": 22, "elevation": 1349 },
+    { "distance": 27.66, "elevation": 0 }
+  ],
+  "merbabu": [
+    { "distance": 0, "elevation": 0 },
+    { "distance": 8, "elevation": 1500 },
+    { "distance": 13, "elevation": 2508 },
+    { "distance": 18, "elevation": 1800 },
+    { "distance": 25.25, "elevation": 0 }
+  ]
+}
