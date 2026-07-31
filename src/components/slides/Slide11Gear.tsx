@@ -45,6 +45,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Hydration Vest",
       desc: "Rompi lari khusus yang menempel ketat di badan agar air & perlengkapan tidak bergoncang saat lari.",
       pin: { x: 22, y: 52 },
+      cardAnchor: { x: 28, y: 72 },
     },
     {
       id: 2,
@@ -53,6 +54,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Soft Flasks (Botol Lunak)",
       desc: "Botol elastis yang menyusut saat air diminum, menghilangkan bunyi kocokan air di punggung.",
       pin: { x: 52, y: 22 },
+      cardAnchor: { x: 30, y: 72 },
     },
     {
       id: 3,
@@ -61,6 +63,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Headlamp (Senter Kepala)",
       desc: "Senter kepala penerang wajib untuk lari malam hari atau dini hari sebelum matahari terbit.",
       pin: { x: 41, y: 45 },
+      cardAnchor: { x: 30, y: 72 },
     },
     {
       id: 4,
@@ -69,6 +72,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "GPS Smartwatch",
       desc: "Jam tangan GPS khusus untuk melacak rute GPX navigasi, pace, elevasi, & ritme jantung.",
       pin: { x: 84, y: 34 },
+      cardAnchor: { x: 35, y: 72 },
     },
     {
       id: 5,
@@ -77,6 +81,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Mandatory Safety Kit",
       desc: "Kit keselamatan wajib race: Emergency blanket (selimut foil), P3K 12-in-1, HP, & peluit darurat.",
       pin: { x: 68, y: 52 },
+      cardAnchor: { x: 32, y: 72 },
     },
     {
       id: 6,
@@ -85,6 +90,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Nutrition: Gels & Energy Bar",
       desc: "Asupan karbohidrat cepat serap (Strive Energy Bar & EJ Sport Gel) dikonsumsi rutin setiap 30–45 menit.",
       pin: { x: 74, y: 28 },
+      cardAnchor: { x: 32, y: 72 },
     },
     {
       id: 7,
@@ -93,6 +99,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Windbreaker Jacket (Jaket Angin)",
       desc: "Jaket pelindung angin & suhu dingin di puncak gunung yang sangat ringan & muat dilipat kecil.",
       pin: { x: 60, y: 82 },
+      cardAnchor: { x: 38, y: 72 },
     },
 
     // === GAMBAR B (Setup B: Steps 8 - 11) ===
@@ -103,6 +110,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Trekking Poles (Tongkat Gunung)",
       desc: "Memindahkan beban dari otot paha ke lengan, menghemat tenaga hingga 25% di tanjakan curam.",
       pin: { x: 18, y: 68 },
+      cardAnchor: { x: 26, y: 72 },
     },
     {
       id: 9,
@@ -110,7 +118,8 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       sectionTag: "GAMBAR B (2/4)",
       name: "Running Belt & Storage",
       desc: "Sabuk lari elastis untuk menyimpan HP, nutrisi ekstra, atau trekking poles yang dilipat.",
-      pin: { x: 32, y: 68 }, // Geser lebih ke kiri tepat di titik Kiprun Running Belt
+      pin: { x: 32, y: 68 },
+      cardAnchor: { x: 32, y: 72 },
     },
     {
       id: 10,
@@ -119,6 +128,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Extra Hydration & Electrolytes",
       desc: "Soft flask cadangan, Himalaya Salt Candy, & Pocari Sweat powder untuk mencegah kram otot.",
       pin: { x: 82, y: 72 },
+      cardAnchor: { x: 38, y: 72 },
     },
     {
       id: 11,
@@ -127,6 +137,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
       name: "Topi Trail & Sarung Tangan",
       desc: "Topi trail anti-panas dengan ventilasi breathability tinggi + sarung tangan pelindung vegetasi.",
       pin: { x: 52, y: 48 },
+      cardAnchor: { x: 32, y: 72 },
     },
   ];
 
@@ -212,6 +223,42 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 w-full h-full object-cover"
             />
+
+            {/* SVG Connecting Line from Target Pin to Explanation Card */}
+            <svg 
+              className="absolute inset-0 w-full h-full pointer-events-none z-20"
+              viewBox="0 0 100 100" 
+              preserveAspectRatio="none"
+            >
+              <AnimatePresence>
+                {currentItem && currentItem.photo === activePhoto && (
+                  <g key={`line-${currentItem.id}-${activePhoto}`}>
+                    <motion.line
+                      x1={currentItem.pin.x}
+                      y1={currentItem.pin.y}
+                      x2={currentItem.cardAnchor.x}
+                      y2={currentItem.cardAnchor.y}
+                      stroke="var(--color-sunrise, #f28c52)"
+                      strokeWidth="0.5"
+                      strokeDasharray="1.5 1.5"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.35, ease: "easeOut" }}
+                    />
+                    <motion.circle
+                      cx={currentItem.cardAnchor.x}
+                      cy={currentItem.cardAnchor.y}
+                      r="0.8"
+                      fill="var(--color-sunrise, #f28c52)"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.2 }}
+                    />
+                  </g>
+                )}
+              </AnimatePresence>
+            </svg>
 
             {/* Active Gear Pulsing Target Pin Marker */}
             {currentItem && currentItem.photo === activePhoto && (
