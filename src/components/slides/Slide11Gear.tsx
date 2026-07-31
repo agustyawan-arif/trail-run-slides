@@ -147,10 +147,11 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
           </div>
         </div>
 
-        {/* Main Photo Viewport with Stacked Cross-Fade */}
-        <div className="flex-1 relative overflow-hidden bg-[#111113] flex items-center justify-center">
+        {/* Main Photo Viewport with Aspect-Ratio Preserving 4:3 Container */}
+        <div className="flex-1 relative overflow-hidden bg-[#0d0d0f] flex items-center justify-center p-3">
           
-          <div className="absolute inset-0 w-full h-full overflow-hidden">
+          {/* 4:3 Aspect Container matching exact 1448x1086 photo resolution */}
+          <div className="relative aspect-[4/3] h-full max-w-full max-h-full rounded-xl overflow-hidden shadow-2xl flex items-center justify-center border border-white/10">
             <motion.img
               src="/assets/photos/gear-layout-a.png"
               alt="Gear Layout Setup A"
@@ -159,8 +160,8 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                 opacity: activePhoto === 'A' ? 1 : 0,
                 scale: activePhoto === 'A' ? 1 : 1.02,
               }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover"
             />
             <motion.img
               src="/assets/photos/gear-layout-b.png"
@@ -170,30 +171,27 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                 opacity: activePhoto === 'B' ? 1 : 0,
                 scale: activePhoto === 'B' ? 1 : 1.02,
               }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover"
             />
+
+            {/* Active Gear Pulsing Target Pin Marker */}
+            {currentItem && currentPin && (
+              <motion.div
+                key={`${currentItem.id}-${activePhoto}`}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                style={{ left: `${currentPin.x}%`, top: `${currentPin.y}%` }}
+              >
+                <span className="relative flex h-8 w-8 items-center justify-center">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunrise opacity-75" />
+                  <span className="relative inline-flex rounded-full h-5 w-5 bg-sunrise border-2 border-near-black shadow-2xl" />
+                </span>
+              </motion.div>
+            )}
           </div>
-
-          {/* Dark Overlay Gradient for Readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-near-black/90 via-transparent to-near-black/30 pointer-events-none" />
-
-          {/* Active Gear Pulsing Target Pin Marker */}
-          {currentItem && currentPin && (
-            <motion.div
-              key={`${currentItem.id}-${activePhoto}`}
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ left: `${currentPin.x}%`, top: `${currentPin.y}%` }}
-            >
-              <span className="relative flex h-8 w-8 items-center justify-center">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunrise opacity-75" />
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-sunrise border-2 border-near-black shadow-2xl" />
-              </span>
-            </motion.div>
-          )}
 
           {/* Floating Gear Explanation Card */}
           <AnimatePresence mode="wait">
