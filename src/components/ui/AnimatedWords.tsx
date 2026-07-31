@@ -1,10 +1,16 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
-export const AnimatedWords = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+interface AnimatedWordsProps {
+  text: string;
+  delay?: number;
+  className?: string;
+}
+
+export const AnimatedWords = ({ text, delay = 0, className }: AnimatedWordsProps) => {
   const words = text.split(" ");
 
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
     visible: (i = 1) => ({
       opacity: 1,
@@ -12,7 +18,7 @@ export const AnimatedWords = ({ text, delay = 0 }: { text: string; delay?: numbe
     }),
   };
 
-  const child = {
+  const child: Variants = {
     visible: {
       opacity: 1,
       y: 0,
@@ -30,6 +36,7 @@ export const AnimatedWords = ({ text, delay = 0 }: { text: string; delay?: numbe
 
   return (
     <motion.div
+      className={className}
       style={{ overflow: "hidden", display: "flex", flexWrap: "wrap" }}
       variants={container}
       initial="hidden"
@@ -39,7 +46,7 @@ export const AnimatedWords = ({ text, delay = 0 }: { text: string; delay?: numbe
         <motion.span
           variants={child}
           style={{ marginRight: "0.25em" }}
-          key={index}
+          key={`${word}-${index}`}
         >
           {word}
         </motion.span>

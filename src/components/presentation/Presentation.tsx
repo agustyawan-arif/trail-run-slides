@@ -74,7 +74,7 @@ const PresentationContainer = () => {
       goToPrevSlide();
       setTimeout(() => setIsScrolling(false), 800);
     }
-  }, containerRef);
+  }, undefined);
 
 
   if (isPresenting) {
