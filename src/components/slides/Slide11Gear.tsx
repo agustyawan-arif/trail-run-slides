@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { SlideContent } from '@/data/slides';
 import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
-import { FullBleedPhoto } from '../ui/FullBleedPhoto';
 import { SlideHeader } from '../ui/SlideHeader';
+import { Camera } from '@phosphor-icons/react';
 
 export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
   const [step, setStep] = useState(0);
+  const [manualPhoto, setManualPhoto] = useState<'A' | 'B' | null>(null);
   const { isOverview } = usePresentation();
 
   useEventListener('keydown', (e: KeyboardEvent) => {
@@ -27,60 +28,230 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     }
   }, undefined, { capture: true });
 
-  const gear = [
-    { label: "Trail shoes", x: 20, y: 30, direction: "top-left" },
-    { label: "Vest", x: 50, y: 20, direction: "top" },
-    { label: "Soft flask", x: 30, y: 60, direction: "bottom-left" },
-    { label: "Rain jacket", x: 70, y: 40, direction: "top-right" },
-    { label: "Nutrition", x: 60, y: 70, direction: "bottom-right" },
-    { label: "HP", x: 80, y: 80, direction: "right" }
+  const gearItems = [
+    {
+      id: 1,
+      name: "Hydration Vest & Belt",
+      primaryPhoto: 'A' as const,
+      inBoth: true,
+      tag: "Tampil di Setup A & B",
+      desc: "Rompi & Running Belt hidrasi khusus yang menempel ketat di tubuh agar air & gear tidak berguncang saat lari.",
+      pinA: { x: 22, y: 52 },
+      pinB: { x: 47, y: 62 },
+    },
+    {
+      id: 2,
+      name: "Soft Flasks (Botol Lunak)",
+      primaryPhoto: 'A' as const,
+      inBoth: true,
+      tag: "Tampil di Setup A & B",
+      desc: "Botol fleksibel bermulut lemas yang menyusut saat air diminum, menghilangkan suara kocokan air.",
+      pinA: { x: 52, y: 22 },
+      pinB: { x: 81, y: 68 },
+    },
+    {
+      id: 3,
+      name: "Trekking Poles (Tongkat)",
+      primaryPhoto: 'B' as const,
+      inBoth: false,
+      tag: "Featured di Setup B",
+      desc: "Memindahkan beban dari otot kaki ke lengan, menghemat energi paha hingga 25% di tanjakan curam.",
+      pinB: { x: 18, y: 68 },
+    },
+    {
+      id: 4,
+      name: "Mandatory Safety Kit & Headlamp",
+      primaryPhoto: 'A' as const,
+      inBoth: false,
+      tag: "Featured di Setup A",
+      desc: "Kit keselamatan wajib race: Emergency blanket (selimut foil), P3K 12-in-1, HP, & headlamp penerang malam.",
+      pinA: { x: 72, y: 62 },
+    },
+    {
+      id: 5,
+      name: "Fueling: Gels & Garam Mineral",
+      primaryPhoto: 'B' as const,
+      inBoth: true,
+      tag: "Tampil di Setup A & B",
+      desc: "Energy Gel karbohidrat cepat serap + Himalaya Salt Candy untuk mencegah kram otot di cuaca ekstrem.",
+      pinA: { x: 74, y: 28 },
+      pinB: { x: 77, y: 30 },
+    },
+    {
+      id: 6,
+      name: "Apparel & Accessories",
+      primaryPhoto: 'B' as const,
+      inBoth: false,
+      tag: "Featured di Setup B",
+      desc: "Windproof jacket pelindung angin/dingin, topi trail breathability tinggi, sarung tangan, & jam tangan GPS.",
+      pinB: { x: 52, y: 48 },
+    },
   ];
 
+  const currentItem = step > 0 ? gearItems[step - 1] : null;
+
+  // Active photo determined by step or manual toggle
+  const activePhoto = manualPhoto 
+    ? manualPhoto 
+    : currentItem 
+    ? currentItem.primaryPhoto 
+    : 'A';
+
+  const currentPin = activePhoto === 'A' 
+    ? (currentItem?.pinA || currentItem?.pinB)
+    : (currentItem?.pinB || currentItem?.pinA);
+
   return (
-    <FullBleedPhoto alt="Trail Gear Flatlay" src="/assets/photos/trail-gear-flatlay.jpg">
-      <div className="absolute inset-0 p-8 md:p-16 lg:p-24 flex flex-col justify-between max-w-7xl mx-auto pointer-events-none">
-        <SlideHeader title={slide.title || ""} />
+    <div className="flex flex-col h-full w-full">
+      <SlideHeader 
+        title={slide.title || "Perlengkapan Trail Running"} 
+        subtitle={slide.subtitle || "Flatlay gear breakdown & mandatory kit"}
+      />
+
+      <div className="flex-1 mt-4 relative bg-near-black border border-white/20 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
         
-        <div className="flex-1 relative">
-          {gear.map((item, i) => {
-             const isVisible = step > i;
-             return (
-               <motion.div
-                 key={i}
-                 initial={{ opacity: 0 }}
-                 animate={{ opacity: isVisible ? 1 : 0 }}
-                 className="absolute"
-                 style={{ left: `${item.x}%`, top: `${item.y}%` }}
-               >
-                 {/* Hotspot */}
-                 <motion.div 
-                   initial={{ scale: 0 }}
-                   animate={{ scale: isVisible ? 1 : 0 }}
-                   transition={{ type: "spring", delay: 0.2 }}
-                   className="w-4 h-4 rounded-full bg-sunrise border-2 border-near-black absolute -translate-x-1/2 -translate-y-1/2"
-                 />
-                 {/* Label Container */}
-                 <motion.div
-                   initial={{ opacity: 0, x: item.direction.includes('left') ? 20 : item.direction.includes('right') ? -20 : 0, y: item.direction.includes('top') ? 20 : item.direction.includes('bottom') ? -20 : 0 }}
-                   animate={{ opacity: isVisible ? 1 : 0, x: 0, y: 0 }}
-                   transition={{ delay: 0.4 }}
-                   className="absolute bg-near-black/70 backdrop-blur border border-white/20 px-4 py-2 rounded shadow-xl whitespace-nowrap text-xl font-bold font-display"
-                   style={{
-                     ...(item.direction.includes('left') ? { right: '20px' } : { left: '20px' }),
-                     ...(item.direction.includes('top') ? { bottom: '20px' } : { top: '20px' }),
-                   }}
-                 >
-                    {item.label}
-                 </motion.div>
-               </motion.div>
-             );
-          })}
+        {/* Photo Switcher Header Tabs */}
+        <div className="h-11 bg-white/10 border-b border-white/10 px-6 flex items-center justify-between z-20 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <span className="text-stone text-xs font-mono font-semibold flex items-center gap-1.5">
+              <Camera size={16} className="text-sunrise" />
+              <span>GEAR FLATLAY VIEW:</span>
+            </span>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setManualPhoto('A')}
+                className={`px-3 py-1 rounded-full text-xs font-mono transition-all duration-300 ${
+                  activePhoto === 'A'
+                    ? "bg-sunrise text-near-black font-bold shadow-md"
+                    : "bg-white/5 text-stone hover:text-white border border-white/10"
+                }`}
+              >
+                📸 Setup A (Mandatory Kit & Tech)
+              </button>
+              <button
+                onClick={() => setManualPhoto('B')}
+                className={`px-3 py-1 rounded-full text-xs font-mono transition-all duration-300 ${
+                  activePhoto === 'B'
+                    ? "bg-sunrise text-near-black font-bold shadow-md"
+                    : "bg-white/5 text-stone hover:text-white border border-white/10"
+                }`}
+              >
+                📸 Setup B (Race Kit & Poles)
+              </button>
+            </div>
+          </div>
+
+          <div className="text-xs font-mono text-stone">
+            {step}/6 Items
+          </div>
         </div>
-        
-        <div className="mt-auto">
-          <StepDots current={step} total={6} />
+
+        {/* Main Photo Viewport with Stacked Cross-Fade */}
+        <div className="flex-1 relative overflow-hidden bg-[#111113] flex items-center justify-center">
+          
+          <div className="absolute inset-0 w-full h-full overflow-hidden">
+            <motion.img
+              src="/assets/photos/gear-layout-a.png"
+              alt="Gear Layout Setup A"
+              initial={false}
+              animate={{
+                opacity: activePhoto === 'A' ? 1 : 0,
+                scale: activePhoto === 'A' ? 1 : 1.02,
+              }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+            <motion.img
+              src="/assets/photos/gear-layout-b.png"
+              alt="Gear Layout Setup B"
+              initial={false}
+              animate={{
+                opacity: activePhoto === 'B' ? 1 : 0,
+                scale: activePhoto === 'B' ? 1 : 1.02,
+              }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+          </div>
+
+          {/* Dark Overlay Gradient for Readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-near-black/90 via-transparent to-near-black/30 pointer-events-none" />
+
+          {/* Active Gear Pulsing Target Pin Marker */}
+          {currentItem && currentPin && (
+            <motion.div
+              key={`${currentItem.id}-${activePhoto}`}
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="absolute z-30 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+              style={{ left: `${currentPin.x}%`, top: `${currentPin.y}%` }}
+            >
+              <span className="relative flex h-8 w-8 items-center justify-center">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sunrise opacity-75" />
+                <span className="relative inline-flex rounded-full h-5 w-5 bg-sunrise border-2 border-near-black shadow-2xl" />
+              </span>
+            </motion.div>
+          )}
+
+          {/* Floating Gear Explanation Card */}
+          <AnimatePresence mode="wait">
+            {currentItem ? (
+              <motion.div
+                key={currentItem.id}
+                initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+                className="absolute bottom-6 left-6 z-40 bg-near-black/95 border-2 border-sunrise p-6 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.95)] backdrop-blur-2xl max-w-lg"
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <span className="px-3 py-0.5 rounded-full bg-sunrise/20 border border-sunrise/40 text-sunrise font-mono text-xs font-semibold">
+                    {currentItem.tag}
+                  </span>
+                  <span className="text-stone text-xs font-mono">
+                    Gear {step} dari 6
+                  </span>
+                </div>
+
+                <h3 className="text-2xl font-display font-bold text-white mb-2">
+                  {currentItem.name}
+                </h3>
+
+                <p className="text-sm text-warm-white font-sans leading-relaxed">
+                  {currentItem.desc}
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="gear-intro"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 bg-near-black/90 border border-white/20 px-8 py-4 rounded-2xl shadow-2xl backdrop-blur-xl flex items-center gap-6 max-w-xl text-center"
+              >
+                <div className="w-10 h-10 rounded-xl bg-sunrise/10 border border-sunrise/30 flex items-center justify-center text-sunrise text-lg font-mono font-bold flex-shrink-0">
+                  🎒
+                </div>
+                <div className="text-left">
+                  <h4 className="text-base font-display font-bold text-white">
+                    Anatomi Perlengkapan Trail Running
+                  </h4>
+                  <p className="text-xs text-stone">
+                    Gunakan tombol Setup A/B di atas atau tekan Next untuk inspeksi gear.
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
         </div>
       </div>
-    </FullBleedPhoto>
+
+      <div className="mt-2">
+        <StepDots current={step} total={6} />
+      </div>
+    </div>
   );
 };
