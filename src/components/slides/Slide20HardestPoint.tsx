@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import { FullBleedPhoto } from '../ui/FullBleedPhoto';
@@ -55,8 +56,8 @@ export const Slide20HardestPoint = ({ slide }: { slide: SlideContent }) => {
             </AnimatePresence>
          </div>
       </div>
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-stone text-sm text-center">
-         {step < 1 ? "Tekan Kanan untuk lanjut" : "Lanjut ke slide berikutnya"}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+        <StepDots current={step} total={1} />
       </div>
     </FullBleedPhoto>
   );

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideHeader } from '../ui/SlideHeader';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 
@@ -75,8 +76,8 @@ export const Slide22MythVsFact = ({ slide }: { slide: SlideContent }) => {
          })}
       </div>
 
-      <div className="text-stone text-sm text-center mt-auto">
-         {step < 5 ? "Tekan Kanan untuk lanjut" : "Selesai"}
+      <div className="mt-auto">
+        <StepDots current={step} total={5} />
       </div>
     </div>
   );

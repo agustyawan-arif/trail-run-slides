@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 
@@ -83,8 +84,8 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
         )}
       </AnimatePresence>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-stone text-sm text-center">
-         {step < 6 ? "Tekan Kanan untuk melihat momen" : "Lanjut ke slide berikutnya"}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+        <StepDots current={step} total={6} />
       </div>
     </div>
   );

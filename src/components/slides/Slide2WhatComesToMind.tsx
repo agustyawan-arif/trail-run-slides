@@ -5,6 +5,7 @@ import { SlideContent } from '@/data/slides';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import clsx from 'clsx';
+import { StepDots } from '../ui/StepDots';
 import { Mountains, SmileySad, CloudRain, PawPrint, HeartBreak } from '@phosphor-icons/react';
 
 export const Slide2WhatComesToMind = ({ slide }: { slide: SlideContent }) => {
@@ -76,8 +77,8 @@ export const Slide2WhatComesToMind = ({ slide }: { slide: SlideContent }) => {
           );
         })}
       </div>
-      <div className="text-stone text-sm text-center mt-8">
-         {step < 5 ? "Tekan Kanan untuk melihat jawaban" : "Lanjut ke slide berikutnya"}
+      <div className="mt-8">
+        <StepDots current={step} total={5} />
       </div>
     </div>
   );

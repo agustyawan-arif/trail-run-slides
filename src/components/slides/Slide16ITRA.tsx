@@ -343,9 +343,6 @@ export const Slide16ITRA = ({ slide }: { slide: SlideContent }) => {
                     Beberapa informasi penting yang bisa kita dapatkan dari halaman ITRA.
                   </p>
                 </div>
-                <span className="text-xs text-sunrise font-mono font-bold animate-pulse whitespace-nowrap">
-                  Tekan Kanan ➔
-                </span>
               </motion.div>
             )}
           </AnimatePresence>

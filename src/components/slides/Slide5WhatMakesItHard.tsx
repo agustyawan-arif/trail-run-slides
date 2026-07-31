@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SlideHeader } from '../ui/SlideHeader';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import clsx from 'clsx';
@@ -95,8 +96,8 @@ export const Slide5WhatMakesItHard = ({ slide }: { slide: SlideContent }) => {
         })}
       </div>
 
-      <div className="text-stone text-sm text-center mt-8">
-         {step < 5 ? "Tekan Kanan untuk lanjut rute" : "Lanjut ke slide berikutnya"}
+      <div className="mt-8">
+        <StepDots current={step} total={5} />
       </div>
     </div>
   );

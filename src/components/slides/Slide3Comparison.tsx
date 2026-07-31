@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideHeader } from '../ui/SlideHeader';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 
@@ -146,8 +147,8 @@ export const Slide3Comparison = ({ slide }: { slide: SlideContent }) => {
 
         </div>
 
-        <div className="text-stone text-sm text-center mt-8 z-20 relative">
-           {step < 3 ? "Tekan Kanan untuk lanjut" : "Lanjut ke slide berikutnya"}
+        <div className="mt-8 z-20 relative">
+          <StepDots current={step} total={3} />
         </div>
       </div>
 

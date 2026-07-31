@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SlideHeader } from '../ui/SlideHeader';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 
@@ -90,8 +91,8 @@ export const Slide10BasicPrep = ({ slide }: { slide: SlideContent }) => {
         })}
       </div>
 
-      <div className="text-stone text-sm text-center mt-auto">
-        {step < 5 ? "Tekan Kanan untuk melihat rute" : "Lanjut ke slide berikutnya"}
+      <div className="mt-auto">
+        <StepDots current={step} total={5} />
       </div>
     </div>
   );

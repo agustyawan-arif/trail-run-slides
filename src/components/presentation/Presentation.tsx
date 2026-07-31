@@ -4,7 +4,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { PresentationProvider, usePresentation } from './PresentationContext';
 import { slides } from '@/data/slides';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Maximize, LayoutGrid, MonitorPlay } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize, LayoutGrid, MonitorPlay, HelpCircle, X, Keyboard } from 'lucide-react';
 import clsx from 'clsx';
 import { useEventListener } from 'usehooks-ts';
 import { SlideRouter } from './SlideRouter';
@@ -30,6 +30,7 @@ const PresentationContainer = () => {
   } = usePresentation();
   
   const containerRef = useRef<HTMLDivElement>(null);
+  const [showHelp, setShowHelp] = useState(false);
 
   // Swipe support
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -39,11 +40,11 @@ const PresentationContainer = () => {
 
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
+    setTouchStart(e.touches[0].clientX);
   };
 
   const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
+    setTouchEnd(e.touches[0].clientX);
   };
 
   const onTouchEnd = () => {
@@ -51,15 +52,22 @@ const PresentationContainer = () => {
     const distance = touchStart - touchEnd;
     const isLeftSwipe = distance > minSwipeDistance;
     const isRightSwipe = distance < -minSwipeDistance;
+
     if (isLeftSwipe) {
       goToNextSlide();
-    }
-    if (isRightSwipe) {
+    } else if (isRightSwipe) {
       goToPrevSlide();
     }
   };
-  
-  // Wheel scroll with debounce to prevent multiple slides advancing at once
+
+  // Global Key Listener for '?' or 'h' key help modal
+  useEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === '?' || e.key === 'h' || e.key === 'H') {
+      setShowHelp(prev => !prev);
+    }
+  }, undefined);
+
+  // Wheel listener for slide navigation
   const [isScrolling, setIsScrolling] = useState(false);
   useEventListener('wheel', (e: WheelEvent) => {
     if (isOverview || isPresenting) return;
@@ -75,7 +83,6 @@ const PresentationContainer = () => {
       setTimeout(() => setIsScrolling(false), 800);
     }
   }, undefined);
-
 
   if (isPresenting) {
     return <PresenterMode />;
@@ -97,7 +104,7 @@ const PresentationContainer = () => {
         <SlideWrapper key={currentSlideIndex} slideIndex={currentSlideIndex} />
       </AnimatePresence>
 
-      <ProgressIndicator />
+      <ProgressIndicator onToggleHelp={() => setShowHelp(prev => !prev)} />
       
       {/* Click zones for left/right navigation */}
       <div 
@@ -108,6 +115,67 @@ const PresentationContainer = () => {
         className="absolute top-0 right-0 w-1/6 h-full z-40 cursor-e-resize opacity-0 hover:opacity-100 transition-opacity bg-gradient-to-l from-black/10 to-transparent flex items-center justify-end"
         onClick={goToNextSlide}
       />
+
+      {/* Keyboard Shortcuts Cheatsheet Modal */}
+      <AnimatePresence>
+        {showHelp && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={() => setShowHelp(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-near-black border border-white/20 p-8 rounded-3xl max-w-md w-full shadow-2xl relative"
+            >
+              <button 
+                onClick={() => setShowHelp(false)}
+                className="absolute top-6 right-6 text-stone hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-sunrise/10 border border-sunrise/30 flex items-center justify-center text-sunrise">
+                  <Keyboard size={22} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-display font-bold text-white">Keyboard Shortcuts</h3>
+                  <p className="text-xs text-stone">Navigasi cepat slide & presentasi</p>
+                </div>
+              </div>
+
+              <div className="space-y-3 font-mono text-sm">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-warm-white font-sans">Langkah / Slide Berikutnya</span>
+                  <span className="px-2.5 py-1 rounded bg-sunrise/20 border border-sunrise/40 text-sunrise font-bold text-xs">➔ / Space</span>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-warm-white font-sans">Langkah / Slide Sebelumnya</span>
+                  <span className="px-2.5 py-1 rounded bg-sunrise/20 border border-sunrise/40 text-sunrise font-bold text-xs"></span>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-warm-white font-sans">Toggle Grid Overview</span>
+                  <span className="px-2.5 py-1 rounded bg-white/10 text-stone text-xs">G</span>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-warm-white font-sans">Toggle Presenter Mode</span>
+                  <span className="px-2.5 py-1 rounded bg-white/10 text-stone text-xs">P</span>
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                  <span className="text-warm-white font-sans">Buka / Tutup Shortcuts</span>
+                  <span className="px-2.5 py-1 rounded bg-white/10 text-stone text-xs">? / H</span>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -128,8 +196,8 @@ const SlideWrapper = ({ slideIndex }: { slideIndex: number }) => {
   );
 };
 
-const ProgressIndicator = () => {
-  const { currentSlideIndex, totalSlides } = usePresentation();
+const ProgressIndicator = ({ onToggleHelp }: { onToggleHelp: () => void }) => {
+  const { currentSlideIndex, totalSlides, toggleOverview, togglePresenterMode } = usePresentation();
   const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
 
   return (
@@ -140,8 +208,18 @@ const ProgressIndicator = () => {
         animate={{ width: `${progress}%` }}
         transition={{ duration: 0.3 }}
       />
-      <div className="absolute bottom-4 left-6 text-xs text-stone font-mono tracking-widest uppercase">
-        {currentSlideIndex + 1} / {totalSlides}
+      <div className="absolute bottom-4 left-6 flex items-center gap-4 z-50">
+        <div className="text-xs text-stone font-mono tracking-widest uppercase">
+          {currentSlideIndex + 1} / {totalSlides}
+        </div>
+        <button
+          onClick={onToggleHelp}
+          title="Keyboard Shortcuts (?)"
+          className="text-stone hover:text-sunrise transition-colors flex items-center gap-1 text-xs font-mono bg-white/5 hover:bg-sunrise/10 border border-white/10 hover:border-sunrise/30 px-2 py-0.5 rounded-full"
+        >
+          <HelpCircle size={13} />
+          <span>?</span>
+        </button>
       </div>
     </div>
   );
@@ -198,70 +276,45 @@ const PresenterMode = () => {
       {/* Top Bar */}
       <div className="h-12 border-b border-white/10 flex items-center justify-between px-6 bg-near-black">
         <div className="flex items-center gap-4">
-          <MonitorPlay className="w-5 h-5 text-sunrise" />
-          <span className="font-display font-bold tracking-widest text-sm uppercase">Presenter Mode</span>
-        </div>
-        <div className="font-mono text-lg text-moss">
-          {formatTime(elapsedTime)}
+          <span className="font-mono text-sm text-sunrise">{formatTime(elapsedTime)}</span>
+          <span className="text-stone text-xs">Slide {currentSlideIndex + 1} of {totalSlides}</span>
         </div>
         <button 
           onClick={togglePresenterMode}
-          className="text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 px-3 py-1 rounded"
+          className="text-xs text-stone hover:text-white border border-white/10 px-3 py-1 rounded"
         >
-          Exit (P)
+          Exit Presenter View
         </button>
       </div>
 
-      <div className="flex-1 flex gap-6 p-6 overflow-hidden">
-        {/* Left Column: Current & Next */}
-        <div className="w-1/2 flex flex-col gap-6">
-          <div className="flex-1 border border-white/10 rounded overflow-hidden relative flex flex-col bg-near-black">
-             <div className="bg-white/5 px-4 py-2 border-b border-white/10 text-xs text-stone font-mono flex justify-between">
-               <span>Current Slide ({currentSlideIndex + 1}/{totalSlides})</span>
-             </div>
-             <div className="flex-1 p-8 flex flex-col justify-center">
-                <h2 className="text-4xl font-display font-bold mb-4">{currentSlide.title}</h2>
-                <p className="text-xl text-stone">{currentSlide.subtitle}</p>
-             </div>
-          </div>
-          <div className="h-1/3 border border-white/10 rounded overflow-hidden relative flex flex-col bg-near-black opacity-60">
-             <div className="bg-white/5 px-4 py-2 border-b border-white/10 text-xs text-stone font-mono flex justify-between">
-               <span>Next Slide</span>
-             </div>
-             <div className="flex-1 p-6 flex flex-col justify-center">
-                {nextSlide ? (
-                   <h3 className="text-2xl font-display font-bold">{nextSlide.title}</h3>
-                ) : (
-                   <span className="text-stone">End of presentation</span>
-                )}
-             </div>
+      {/* Main Grid */}
+      <div className="flex-1 grid grid-cols-3 p-6 gap-6 overflow-hidden bg-[#0a0a0a]">
+        {/* Left 2 Cols: Current Slide */}
+        <div className="col-span-2 flex flex-col">
+          <div className="text-xs font-mono text-stone mb-2 uppercase">Current Slide</div>
+          <div className="flex-1 border border-white/10 rounded-xl overflow-hidden relative bg-near-black">
+            <SlideRouter slide={currentSlide} />
           </div>
         </div>
 
-        {/* Right Column: Notes & Controls */}
-        <div className="w-1/2 flex flex-col gap-6">
-          <div className="flex-1 border border-white/10 rounded bg-near-black flex flex-col">
-            <div className="bg-white/5 px-4 py-2 border-b border-white/10 text-xs text-stone font-mono">
-              Speaker Notes
-            </div>
-            <div className="p-8 text-2xl leading-relaxed text-warm-white whitespace-pre-wrap overflow-y-auto font-sans">
-              {currentSlide.speakerNotes || <span className="text-stone italic">No notes for this slide.</span>}
+        {/* Right Col: Next Slide & Notes */}
+        <div className="col-span-1 flex flex-col gap-6">
+          <div className="flex-1 flex flex-col">
+            <div className="text-xs font-mono text-stone mb-2 uppercase">Next Slide</div>
+            <div className="flex-1 border border-white/10 rounded-xl overflow-hidden relative bg-near-black opacity-80">
+              {nextSlide ? (
+                <SlideRouter slide={nextSlide} />
+              ) : (
+                <div className="flex items-center justify-center h-full text-stone font-mono text-sm">End of presentation</div>
+              )}
             </div>
           </div>
 
-          <div className="h-24 flex gap-4">
-            <button 
-              onClick={goToPrevSlide}
-              className="flex-1 bg-white/5 hover:bg-white/10 border border-white/10 rounded flex items-center justify-center gap-2 text-lg transition-colors"
-            >
-              <ChevronLeft /> Previous
-            </button>
-            <button 
-              onClick={goToNextSlide}
-              className="flex-[2] bg-moss/20 hover:bg-moss/30 text-moss border border-moss/30 rounded flex items-center justify-center gap-2 text-xl font-bold transition-colors"
-            >
-              Next <ChevronRight />
-            </button>
+          <div className="h-1/3 border border-white/10 rounded-xl p-4 bg-near-black overflow-y-auto">
+            <div className="text-xs font-mono text-sunrise mb-2 uppercase">Speaker Notes</div>
+            <p className="text-sm text-warm-white font-sans leading-relaxed">
+              {currentSlide.speakerNotes || "No notes for this slide."}
+            </p>
           </div>
         </div>
       </div>

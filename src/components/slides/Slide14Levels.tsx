@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlideHeader } from '../ui/SlideHeader';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import clsx from 'clsx';
@@ -79,8 +80,8 @@ export const Slide14Levels = ({ slide }: { slide: SlideContent }) => {
         </AnimatePresence>
       </div>
       
-      <div className="text-stone text-sm text-center mt-auto">
-         {step < 6 ? "Tekan Kanan untuk melihat kategori" : "Lanjut ke slide berikutnya"}
+      <div className="mt-auto">
+        <StepDots current={step} total={6} />
       </div>
     </div>
   );

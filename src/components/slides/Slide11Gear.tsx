@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { SlideContent } from '@/data/slides';
+import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import { FullBleedPhoto } from '../ui/FullBleedPhoto';
@@ -76,8 +77,8 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
           })}
         </div>
         
-        <div className="text-stone text-sm text-center mt-auto">
-           {step < 6 ? "Tekan Kanan untuk melihat gear" : "Lanjut ke slide berikutnya"}
+        <div className="mt-auto">
+          <StepDots current={step} total={6} />
         </div>
       </div>
     </FullBleedPhoto>
