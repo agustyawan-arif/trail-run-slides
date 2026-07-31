@@ -12,30 +12,36 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
   const [manualPhoto, setManualPhoto] = useState<'A' | 'B' | null>(null);
   const { isOverview } = usePresentation();
 
-  const totalSteps = 9;
+  const totalSteps = 11;
 
   useEventListener('keydown', (e: KeyboardEvent) => {
     if (isOverview) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       if (step < totalSteps) {
         e.stopPropagation();
-        setStep(prev => prev + 1);
+        setStep(prev => {
+          setManualPhoto(null); // Reset manual override to auto-switch photo!
+          return prev + 1;
+        });
       }
     }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
       if (step > 0) {
         e.stopPropagation();
-        setStep(prev => prev - 1);
+        setStep(prev => {
+          setManualPhoto(null); // Reset manual override to auto-switch photo!
+          return prev - 1;
+        });
       }
     }
   }, undefined, { capture: true });
 
   const gearItems = [
-    // PART 1: SETUP A ITEMS (Steps 1 - 5)
+    // === GAMBAR A (Setup A: Steps 1 - 7) ===
     {
       id: 1,
       photo: 'A' as const,
-      sectionTag: "SETUP A (1/5)",
+      sectionTag: "GAMBAR A (1/7)",
       name: "Hydration Vest",
       desc: "Rompi lari khusus yang menempel ketat di badan agar air & perlengkapan tidak bergoncang saat lari.",
       pin: { x: 22, y: 52 },
@@ -43,7 +49,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     {
       id: 2,
       photo: 'A' as const,
-      sectionTag: "SETUP A (2/5)",
+      sectionTag: "GAMBAR A (2/7)",
       name: "Soft Flasks (Botol Lunak)",
       desc: "Botol elastis yang menyusut saat air diminum, menghilangkan bunyi kocokan air di punggung.",
       pin: { x: 52, y: 22 },
@@ -51,66 +57,82 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     {
       id: 3,
       photo: 'A' as const,
-      sectionTag: "SETUP A (3/5)",
-      name: "Headlamp & GPS Smartwatch",
-      desc: "Headlamp wajib untuk lari malam/dini hari & jam GPS untuk membaca rute navigasi GPX.",
+      sectionTag: "GAMBAR A (3/7)",
+      name: "Headlamp (Senter Kepala)",
+      desc: "Senter kepala penerang wajib untuk lari malam hari atau dini hari sebelum matahari terbit.",
       pin: { x: 41, y: 45 },
     },
     {
       id: 4,
       photo: 'A' as const,
-      sectionTag: "SETUP A (4/5)",
-      name: "Mandatory Safety Kit",
-      desc: "Emergency blanket (selimut penahan dingin), P3K 12-in-1, HP, & peluit darurat wajib perlombaan.",
-      pin: { x: 68, y: 52 },
+      sectionTag: "GAMBAR A (4/7)",
+      name: "GPS Smartwatch",
+      desc: "Jam tangan GPS khusus untuk melacak rute GPX navigasi, pace, elevasi, & ritme jantung.",
+      pin: { x: 84, y: 34 },
     },
     {
       id: 5,
       photo: 'A' as const,
-      sectionTag: "SETUP A (5/5)",
-      name: "Nutrition: Gels & Energy Bar",
-      desc: "Asupan karbohidrat cepat serap (Strive Bar & EJ Sport Gel) dikonsumsi setiap 30–45 menit.",
-      pin: { x: 74, y: 28 },
+      sectionTag: "GAMBAR A (5/7)",
+      name: "Mandatory Safety Kit",
+      desc: "Kit keselamatan wajib race: Emergency blanket (selimut foil), P3K 12-in-1, HP, & peluit darurat.",
+      pin: { x: 68, y: 52 },
     },
-
-    // PART 2: SETUP B ITEMS (Steps 6 - 9)
     {
       id: 6,
+      photo: 'A' as const,
+      sectionTag: "GAMBAR A (6/7)",
+      name: "Nutrition: Gels & Energy Bar",
+      desc: "Asupan karbohidrat cepat serap (Strive Energy Bar & EJ Sport Gel) dikonsumsi rutin setiap 30–45 menit.",
+      pin: { x: 74, y: 28 },
+    },
+    {
+      id: 7,
+      photo: 'A' as const,
+      sectionTag: "GAMBAR A (7/7)",
+      name: "Windbreaker Jacket (Jaket Angin)",
+      desc: "Jaket pelindung angin & suhu dingin di puncak gunung yang sangat ringan & muat dilipat kecil.",
+      pin: { x: 60, y: 82 },
+    },
+
+    // === GAMBAR B (Setup B: Steps 8 - 11) ===
+    {
+      id: 8,
       photo: 'B' as const,
-      sectionTag: "SETUP B (1/4)",
+      sectionTag: "GAMBAR B (1/4)",
       name: "Trekking Poles (Tongkat Gunung)",
       desc: "Memindahkan beban dari otot paha ke lengan, menghemat tenaga hingga 25% di tanjakan curam.",
       pin: { x: 18, y: 68 },
     },
     {
-      id: 7,
+      id: 9,
       photo: 'B' as const,
-      sectionTag: "SETUP B (2/4)",
+      sectionTag: "GAMBAR B (2/4)",
       name: "Running Belt & Storage",
-      desc: "Sabuk lari elastis untuk menyimpan HP, nutrisi ekstra, atau trekking poles yang dapat dilipat.",
-      pin: { x: 44, y: 68 },
+      desc: "Sabuk lari elastis untuk menyimpan HP, nutrisi ekstra, atau trekking poles yang dilipat.",
+      pin: { x: 32, y: 68 }, // Geser lebih ke kiri tepat di titik Kiprun Running Belt
     },
     {
-      id: 8,
+      id: 10,
       photo: 'B' as const,
-      sectionTag: "SETUP B (3/4)",
+      sectionTag: "GAMBAR B (3/4)",
       name: "Extra Hydration & Electrolytes",
-      desc: "Soft flask cadangan & Himalaya Salt / Pocari Sweat powder untuk mencegah kram akibat dehidrasi.",
+      desc: "Soft flask cadangan, Himalaya Salt Candy, & Pocari Sweat powder untuk mencegah kram otot.",
       pin: { x: 82, y: 72 },
     },
     {
-      id: 9,
+      id: 11,
       photo: 'B' as const,
-      sectionTag: "SETUP B (4/4)",
-      name: "Apparel & Accessories",
-      desc: "Windbreaker jacket pelindung dingin, topi trail anti-panas, & sarung tangan pelindung vegetasi.",
+      sectionTag: "GAMBAR B (4/4)",
+      name: "Topi Trail & Sarung Tangan",
+      desc: "Topi trail anti-panas dengan ventilasi breathability tinggi + sarung tangan pelindung vegetasi.",
       pin: { x: 52, y: 48 },
     },
   ];
 
   const currentItem = step > 0 ? gearItems[step - 1] : null;
 
-  // Active photo determined by current step or manual button click
+  // Automatically follow the step's photo (or use manual button click if set)
   const activePhoto = manualPhoto 
     ? manualPhoto 
     : currentItem 
@@ -121,7 +143,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
     <div className="flex flex-col h-full w-full">
       <SlideHeader 
         title={slide.title || "Perlengkapan Trail Running"} 
-        subtitle={slide.subtitle || "Penjelasan detail Setup A & Setup B"}
+        subtitle={slide.subtitle || "Penjelasan detail Gambar 1 (Setup A) & Gambar 2 (Setup B)"}
       />
 
       <div className="flex-1 mt-3 relative bg-near-black border border-white/20 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
@@ -143,7 +165,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                     : "bg-white/5 text-stone hover:text-white border border-white/10"
                 }`}
               >
-                📸 Setup A (Gambar 1)
+                📸 Gambar 1 (Setup A)
               </button>
               <button
                 onClick={() => setManualPhoto('B')}
@@ -153,7 +175,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                     : "bg-white/5 text-stone hover:text-white border border-white/10"
                 }`}
               >
-                📸 Setup B (Gambar 2)
+                📸 Gambar 2 (Setup B)
               </button>
             </div>
           </div>
@@ -176,7 +198,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                 opacity: activePhoto === 'A' ? 1 : 0,
                 scale: activePhoto === 'A' ? 1 : 1.02,
               }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 w-full h-full object-cover"
             />
             <motion.img
@@ -187,7 +209,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                 opacity: activePhoto === 'B' ? 1 : 0,
                 scale: activePhoto === 'B' ? 1 : 1.02,
               }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 w-full h-full object-cover"
             />
 
@@ -253,7 +275,7 @@ export const Slide11Gear = ({ slide }: { slide: SlideContent }) => {
                     Anatomi Perlengkapan Trail Running
                   </h4>
                   <p className="text-xs text-stone">
-                    Tekan tombol Next untuk menjelajahi Gambar 1 (Setup A), lalu Gambar 2 (Setup B).
+                    Tekan Next untuk mulai inspeksi Gambar 1 (Step 1–7), lalu otomatis berpindah ke Gambar 2 (Step 8–11).
                   </p>
                 </div>
               </motion.div>
