@@ -9,21 +9,19 @@ import {
   Ruler, 
   TrendUp, 
   Timer, 
-  Backpack, 
-  Mountains, 
-  CloudRain, 
-  MapPin, 
+  Drop, 
+  Flag, 
+  Clock, 
+  ChartLineUp, 
+  Medal, 
   Image as ImageIcon, 
   FileText, 
   Columns, 
   ArrowsOut, 
   X,
-  CheckCircle,
   Sparkle,
   Scroll,
-  Globe,
-  MagnifyingGlassPlus,
-  Warning
+  MagnifyingGlassPlus
 } from '@phosphor-icons/react';
 
 type ViewMode = 'visual' | 'detailed' | 'dual';
@@ -37,7 +35,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
   useEventListener('keydown', (e: KeyboardEvent) => {
     if (isOverview || activeLightbox) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      if (step < 8) {
+      if (step < 9) {
         e.stopPropagation();
         setStep(prev => prev + 1);
       }
@@ -57,90 +55,90 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
     { 
       id: 1, 
       label: "Distance (Jarak)", 
-      val: "20.7 KM", 
-      isPosterInfo: true,
-      desc: "Tertera di poster. Bukan sekadar angka; 20K di gunung jauh berbeda durasi & dampaknya dibanding 20K di jalan raya.",
+      val: "20 KM", 
+      desc: "Jarak total lintasan. 20K di gunung sangat berbeda dari 20K di jalan raya — medan terjal memperlambat pace hingga 2–3x lipat.",
       Icon: Ruler,
       color: "text-amber-400",
       borderColor: "border-amber-400/50",
       bgColor: "bg-amber-400/10",
-      x: -36, y: 14,
+      x: -36, y: 8,
     },
     { 
       id: 2, 
       label: "Elevation Gain", 
-      val: "+1,450 m EG", 
-      isPosterInfo: true,
-      desc: "Tertera di poster/profil. Akumulasi tanjakan vertikal yang sangat mempengaruhi daya tahan otot.",
+      val: "+2,290 m", 
+      desc: "Akumulasi tanjakan vertikal total. Angka ini menentukan seberapa berat race — semakin tinggi, semakin banyak tenaga otot yang terkuras.",
       Icon: TrendUp,
       color: "text-sunrise",
       borderColor: "border-sunrise/50",
       bgColor: "bg-sunrise/10",
-      x: 36, y: 14,
+      x: 36, y: 8,
     },
     { 
       id: 3, 
       label: "Cut-Off Time (COT)", 
-      val: "8 Jam Max", 
-      isPosterInfo: true,
-      desc: "Tertera di poster. Batas waktu ketat di tiap CP & finis yang menentukan strategi pace.",
+      val: "10 Jam Max", 
+      desc: "Batas waktu maksimal untuk menyelesaikan seluruh race. Jika melebihi batas, otomatis dinyatakan DNF (Did Not Finish).",
       Icon: Timer,
       color: "text-red-400",
       borderColor: "border-red-400/50",
       bgColor: "bg-red-400/10",
-      x: 36, y: 40,
+      x: 36, y: 30,
     },
     { 
       id: 4, 
-      label: "Mandatory Gear", 
-      val: "Perlengkapan Wajib", 
-      isPosterInfo: false,
-      note: "Tidak ada di poster visual — wajib baca Rulebook/Website!",
-      desc: "Vest, peluit, survival blanket, jas hujan & air min 1L. Syarat lolos gear check sebelum start.",
-      Icon: Backpack,
+      label: "Water Station", 
+      val: "2 Lokasi", 
+      desc: "Titik pengisian air di sepanjang rute: WS 1 di Thekelan (Km 3) dan WS 2 di Pos 3 (Km 12/18). Strategi hidrasi harus disiapkan di antara titik ini.",
+      Icon: Drop,
       color: "text-sky-400",
       borderColor: "border-sky-400/50",
       bgColor: "bg-sky-400/10",
-      x: 36, y: 66,
+      x: 36, y: 52,
     },
     { 
       id: 5, 
-      label: "Terrain & Karakter Rute", 
-      val: "Technical SkyRace", 
-      isPosterInfo: false,
-      note: "Tidak ditulis di poster — cek rincian rute di ITRA!",
-      desc: "Trek batuan, akar, & ridgeline curam. Perlu outsole sepatu ber-grip tinggi & fleksibilitas kaki.",
-      Icon: Mountains,
+      label: "COP & Checkpoint", 
+      val: "Pemancar & Puncak", 
+      desc: "Cut-Off Point di Pemancar (Km 13, 2.845m) dengan batas 6 jam — gagal di sini = DNF. Checkpoint di Puncak Triangulasi (Km 15, 3.145m) sebagai titik tertinggi rute.",
+      Icon: Flag,
       color: "text-emerald-400",
       borderColor: "border-emerald-400/50",
       bgColor: "bg-emerald-400/10",
-      x: -36, y: 66,
+      x: 36, y: 74,
     },
     { 
       id: 6, 
-      label: "Kondisi Cuaca", 
-      val: "Dingin, Kabut & Angin", 
-      isPosterInfo: false,
-      note: "Tidak ada di poster — pantau prakiraan cuaca gunung.",
-      desc: "Suhu puncak gunung bisa melorot drastis & cuaca cepat berubah. Antisipasi ancaman hipotermia.",
-      Icon: CloudRain,
+      label: "Jadwal Start & Finish", 
+      val: "05:15 – 15:15", 
+      desc: "Start pukul 05:15 AM dan batas Finish pukul 03:15 PM pada 6 Juni 2026. Artinya sebagian besar race berlangsung di bawah terik matahari.",
+      Icon: Clock,
       color: "text-indigo-400",
       borderColor: "border-indigo-400/50",
       bgColor: "bg-indigo-400/10",
-      x: -36, y: 40,
+      x: -36, y: 74,
     },
     { 
       id: 7, 
-      label: "Lokasi & Logistik Detail", 
-      val: "Basecamp & WS", 
-      isPosterInfo: false,
-      note: "Poster hanya muat lokasi umum — rincian WS ada di Handbook.",
-      desc: "Perhatikan akses ke Start Line, akomodasi H-1, serta titik Water Station (WS) di sepanjang rute.",
-      Icon: MapPin,
+      label: "Elevation Profile", 
+      val: "Grafik Naik-Turun", 
+      desc: "Grafik profil elevasi menunjukkan pola rute: tanjakan tajam di awal menuju puncak, lalu turunan panjang. Penting untuk strategi pacing & nutrisi.",
+      Icon: ChartLineUp,
       color: "text-purple-400",
       borderColor: "border-purple-400/50",
       bgColor: "bg-purple-400/10",
-      x: 0, y: 90,
+      x: -36, y: 52,
+    },
+    { 
+      id: 8, 
+      label: "Sertifikasi Race", 
+      val: "ISF · ITRA · UTMB", 
+      desc: "Race bersertifikat International Skyrunning Federation, terdaftar di ITRA, dan terindeks UTMB. Poin ITRA dari race ini bisa dipakai daftar race internasional.",
+      Icon: Medal,
+      color: "text-yellow-400",
+      borderColor: "border-yellow-400/50",
+      bgColor: "bg-yellow-400/10",
+      x: -36, y: 30,
     },
   ];
 
@@ -150,7 +148,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
       <div className="flex items-center justify-between">
         <SlideHeader 
           title={slide.title || "Sebelum Daftar Race…"} 
-          subtitle="7 Komponen Penting yang Wajib Dibaca di Poster Race" 
+          subtitle="Komponen Penting yang Bisa Dibaca dari Poster Race" 
         />
 
         {/* View Switcher Controls */}
@@ -337,7 +335,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
                       <item.Icon size={16} weight="fill" />
                     </div>
                     <span className="text-[10px] font-mono text-stone uppercase tracking-wider">
-                      Poin #{item.id}
+                      Poin {item.id}
                     </span>
                   </div>
 
@@ -355,26 +353,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
                   </h4>
                 </div>
 
-                {/* Source Badge with Phosphor Icon */}
-                {isVisible && (
-                  <div className="mt-1 flex items-center">
-                    <span className={`text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1 ${
-                      item.isPosterInfo 
-                        ? "bg-emerald-500/15 border border-emerald-500/30 text-emerald-400" 
-                        : "bg-amber-500/15 border border-amber-500/30 text-amber-400 font-semibold"
-                    }`}>
-                      {item.isPosterInfo ? (
-                        <>
-                          <Scroll size={12} weight="fill" /> Tertera di Poster
-                        </>
-                      ) : (
-                        <>
-                          <Globe size={12} weight="fill" /> Cek Web / ITRA
-                        </>
-                      )}
-                    </span>
-                  </div>
-                )}
+
 
                 {/* Animated Body Description & Note on Active Step */}
                 <AnimatePresence>
@@ -386,12 +365,6 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
                       className="text-xs text-warm-white/90 font-sans mt-2 leading-relaxed border-t border-white/10 pt-2 space-y-1.5"
                     >
                       <p>{item.desc}</p>
-                      {item.note && (
-                        <p className="text-[11px] font-mono text-amber-300 font-medium bg-amber-500/10 p-1.5 rounded border border-amber-500/20 flex items-start gap-1">
-                          <Warning size={13} weight="fill" className="text-amber-300 flex-shrink-0 mt-0.5" />
-                          <span>{item.note}</span>
-                        </p>
-                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -402,7 +375,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
 
         {/* Subtle, elegant Takeaway Badge on step 8 */}
         <AnimatePresence>
-          {step === 8 && (
+          {step === 9 && (
             <motion.div 
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -411,7 +384,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
             >
               <Sparkle size={15} weight="fill" className="text-sunrise flex-shrink-0" />
               <span>
-                <strong className="text-sunrise font-semibold">Takeaway:</strong> Poster hanya memuat info dasar (Jarak, Elevasi, COT). Untuk poin 4–7, wajib riset di Website / ITRA!
+                <strong className="text-sunrise font-semibold">Takeaway:</strong> Semua info dasar ada di poster — pelajari setiap komponen sebelum memutuskan daftar!
               </span>
             </motion.div>
           )}
@@ -455,7 +428,7 @@ export const Slide15BeforeRegister = ({ slide }: { slide: SlideContent }) => {
 
       {/* Bottom Step Progress */}
       <div className="mt-auto pt-2">
-        <StepDots current={step} total={8} />
+        <StepDots current={step} total={9} />
       </div>
     </div>
   );
