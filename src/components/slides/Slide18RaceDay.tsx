@@ -52,7 +52,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       location: "Race Village",
       desc: "Pengambilan BIB, wristband, & pemeriksaan barang wajib (mandatory gear check).",
       icon: Ticket,
-      photo: "/assets/images/itra-race-page.png",
+      photo: "/assets/photos/rpc.jpeg",
       color: "text-amber-400",
       borderColor: "border-amber-400",
       bgColor: "bg-amber-400/10",
@@ -67,7 +67,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       location: "Basecamp / Homestay",
       desc: "Bangun subuh, sarapan karbohidrat, pasang BIB, & persiapkan headlamp.",
       icon: Alarm,
-      photo: "/assets/photos/basic-prep.jpg",
+      photo: "/assets/photos/sarapan.jpeg",
       color: "text-sky-400",
       borderColor: "border-sky-400",
       bgColor: "bg-sky-400/10",
@@ -85,7 +85,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       color: "text-sunrise",
       borderColor: "border-sunrise",
       bgColor: "bg-sunrise/10",
-      photo: "/assets/photos/race-day-01.jpg",
+      photo: "/assets/photos/start.jpeg",
       x: 35,
       y: 54,
       cardAlign: "top"
@@ -100,7 +100,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       color: "text-red-400",
       borderColor: "border-red-400",
       bgColor: "bg-red-400/10",
-      photo: "/assets/photos/power-hiking.jpg",
+      photo: "/assets/photos/antri.jpeg",
       x: 49,
       y: 38,
       cardAlign: "bottom"
@@ -109,13 +109,13 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       id: 5,
       title: "Cut Off Point (COP)",
       time: "09:15 WIB",
-      location: "Pos Check Point & WS",
-      desc: "Batas waktu krusial (COT), pengisian ulang air, & evaluasi sisa energi.",
+      location: "Pos Pemancar",
+      desc: "Duduk istirahat sejenak, fueling, & menyusun strategi push ke puncak lalu turun ke finish line.",
       icon: Timer,
       color: "text-purple-400",
       borderColor: "border-purple-400",
       bgColor: "bg-purple-400/10",
-      photo: "/assets/photos/gear-layout-a.png",
+      photo: "",
       x: 63,
       y: 46,
       cardAlign: "top"
@@ -130,7 +130,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       color: "text-emerald-400",
       borderColor: "border-emerald-400",
       bgColor: "bg-emerald-400/10",
-      photo: "/assets/photos/merbabu-ridge.jpg",
+      photo: "/assets/photos/summit.jpeg",
       x: 77,
       y: 18,
       cardAlign: "bottom"
@@ -145,7 +145,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
       color: "text-amber-300",
       borderColor: "border-amber-300",
       bgColor: "bg-amber-300/10",
-      photo: "/assets/photos/cover-trail.jpg",
+      photo: "/assets/photos/finish.jpeg",
       x: 93,
       y: 58,
       cardAlign: "top"
@@ -260,20 +260,27 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
               className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 bg-near-black/95 border-2 border-sunrise/60 p-5 rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.9)] backdrop-blur-2xl max-w-xl w-full flex items-center gap-5"
             >
               {/* Stage Photo Box */}
-              <div 
-                onClick={() => setActiveLightbox(currentStage.photo)}
-                className="group relative w-36 h-28 rounded-2xl overflow-hidden border border-white/20 flex-shrink-0 cursor-pointer bg-black/60 shadow-inner"
-              >
-                <img 
-                  src={currentStage.photo} 
-                  alt={currentStage.title} 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
-                <div className="absolute bottom-2 right-2 p-1 rounded-full bg-black/70 text-white text-xs opacity-80 group-hover:opacity-100">
-                  <ArrowsOut size={12} />
+              {currentStage.photo ? (
+                <div 
+                  onClick={() => setActiveLightbox(currentStage.photo)}
+                  className="group relative w-36 h-28 rounded-2xl overflow-hidden border border-white/20 flex-shrink-0 cursor-pointer bg-black/60 shadow-inner"
+                >
+                  <img 
+                    src={currentStage.photo} 
+                    alt={currentStage.title} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors" />
+                  <div className="absolute bottom-2 right-2 p-1 rounded-full bg-black/70 text-white text-xs opacity-80 group-hover:opacity-100">
+                    <ArrowsOut size={12} />
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className={`relative w-36 h-28 rounded-2xl overflow-hidden border border-white/10 flex-shrink-0 ${currentStage.bgColor} flex items-center justify-center`}>
+                  <currentStage.icon size={40} weight="duotone" className={`${currentStage.color} opacity-40`} />
+                  <span className="absolute bottom-2 text-[9px] font-mono text-stone">No foto</span>
+                </div>
+              )}
 
               {/* Stage Text Information */}
               <div className="flex-1 min-w-0">
