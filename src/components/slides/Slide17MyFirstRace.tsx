@@ -5,7 +5,7 @@ import { StepDots } from '../ui/StepDots';
 import { useEventListener } from 'usehooks-ts';
 import { usePresentation } from '../presentation/PresentationContext';
 import { FullBleedPhoto } from '../ui/FullBleedPhoto';
-import { Eye, Flame, Star, Target } from '@phosphor-icons/react';
+import { Mountains, Lightning, UserFocus } from '@phosphor-icons/react';
 
 export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
   const [step, setStep] = useState(0);
@@ -14,7 +14,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
   useEventListener('keydown', (e: KeyboardEvent) => {
     if (isOverview) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      if (step < 4) {
+      if (step < 3) {
         e.stopPropagation();
         setStep(prev => prev + 1);
       }
@@ -30,32 +30,24 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
   const reasons = [
     {
       id: 1,
-      label: "Panorama Terbuka Jalur Thekelan",
-      Icon: Eye,
+      label: "View Merbabu via Jalur Thekelan",
+      Icon: Mountains,
       color: "text-sky-300",
       dotColor: "bg-sky-400",
       glowColor: "shadow-sky-400/60",
     },
     {
       id: 2,
-      label: "Tantangan Elevasi +2.290m",
-      Icon: Flame,
+      label: "Naik Merbabu, Tapi Trail Run",
+      Icon: Lightning,
       color: "text-sunrise",
       dotColor: "bg-sunrise",
       glowColor: "shadow-sunrise/60",
     },
     {
       id: 3,
-      label: "Eksplorasi Rute Baru (Pernah via Selo)",
-      Icon: Star,
-      color: "text-amber-300",
-      dotColor: "bg-amber-400",
-      glowColor: "shadow-amber-400/60",
-    },
-    {
-      id: 4,
-      label: "Alasan Mulai Latihan Lari",
-      Icon: Target,
+      label: "Menguji Kemampuan Diri Sendiri",
+      Icon: UserFocus,
       color: "text-emerald-300",
       dotColor: "bg-emerald-400",
       glowColor: "shadow-emerald-400/60",
@@ -146,7 +138,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
 
       {/* Step dots */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-        <StepDots current={step} total={4} />
+        <StepDots current={step} total={3} />
       </div>
     </FullBleedPhoto>
   );
