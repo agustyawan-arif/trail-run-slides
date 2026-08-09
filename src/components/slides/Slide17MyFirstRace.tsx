@@ -30,7 +30,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
   const reasons = [
     {
       id: 1,
-      label: "Pemandangan Sabana & Lautan Awan",
+      label: "Panorama Terbuka Jalur Thekelan",
       Icon: Eye,
       color: "text-sky-300",
       dotColor: "bg-sky-400",
@@ -38,7 +38,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
     },
     {
       id: 2,
-      label: "Tantangan Elevasi +1.450m",
+      label: "Tantangan Elevasi +2.290m",
       Icon: Flame,
       color: "text-sunrise",
       dotColor: "bg-sunrise",
@@ -46,7 +46,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
     },
     {
       id: 3,
-      label: "Bucket List Impian",
+      label: "Eksplorasi Rute Baru (Pernah via Selo)",
       Icon: Star,
       color: "text-amber-300",
       dotColor: "bg-amber-400",
@@ -54,7 +54,7 @@ export const Slide17MyFirstRace = ({ slide }: { slide: SlideContent }) => {
     },
     {
       id: 4,
-      label: "Menguji Hasil Latihan",
+      label: "Alasan Mulai Latihan Lari",
       Icon: Target,
       color: "text-emerald-300",
       dotColor: "bg-emerald-400",
