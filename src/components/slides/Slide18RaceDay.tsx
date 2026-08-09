@@ -158,7 +158,7 @@ export const Slide18RaceDay = ({ slide }: { slide: SlideContent }) => {
     <div className="flex flex-col h-full w-full relative">
       <SlideHeader 
         title={slide.title || "Race Day"} 
-        subtitle="7 Momen Penting dari Race Pack Collection hingga Finish Line" 
+        subtitle="Momen dari Race Pack Collection hingga Finish Line" 
       />
 
       {/* Main Interactive Stage Stage */}
