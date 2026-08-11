@@ -27,11 +27,11 @@ export const Slide10BasicPrep = ({ slide }: { slide: SlideContent }) => {
   }, undefined, { capture: true });
 
   const points = [
-    "Sudah nyaman lari 5–10 km",
-    "Mulai hiking",
-    "Coba trail pendek",
+    "Mulai rutin lari",
+    "Strength training",
     "Latihan tanjakan",
-    "Cari teman / komunitas"
+    "Coba lari di trail",
+    "Trail run!"
   ];
 
   return (
@@ -39,34 +39,38 @@ export const Slide10BasicPrep = ({ slide }: { slide: SlideContent }) => {
       <SlideHeader title={slide.title || ""} />
       
       <div className="flex-1 relative flex items-center pt-24 px-12">
-        <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-          <motion.path 
-            d="M50,150 C150,150 250,50 350,150 S500,250 650,150 S800,50 950,150"
+        {/* Wavy mountain trail — viewBox 0-100 maps 1:1 to CSS % */}
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {/* Background dashed trail */}
+          <path 
+            d="M 5,50 C 12,50 18,20 25,20 C 32,20 38,70 45,70 C 52,70 58,25 65,25 C 72,25 78,60 85,60 C 90,60 95,50 98,50"
             fill="none"
-            stroke="var(--color-white)"
-            strokeOpacity={0.1}
-            strokeWidth="4"
-            strokeDasharray="8 8"
+            stroke="rgba(255,255,255,0.1)"
+            strokeWidth="0.5"
+            strokeDasharray="1 1"
           />
+          {/* Animated sunrise progress line */}
           <motion.path 
-            d="M50,150 C150,150 250,50 350,150 S500,250 650,150 S800,50 950,150"
+            d="M 5,50 C 12,50 18,20 25,20 C 32,20 38,70 45,70 C 52,70 58,25 65,25 C 72,25 78,60 85,60 C 90,60 95,50 98,50"
             fill="none"
             stroke="var(--color-sunrise)"
-            strokeWidth="4"
+            strokeWidth="0.5"
+            strokeLinecap="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: step / 5 }}
             transition={{ duration: 0.5 }}
           />
         </svg>
 
+        {/* Dots at exact curve positions — same 0-100 coordinates */}
         {points.map((pt, i) => {
           const isVisible = step >= i + 1;
           const positions = [
-             { x: 15, y: 35 },
-             { x: 30, y: 15 },
-             { x: 45, y: 65 },
-             { x: 65, y: 15 },
-             { x: 85, y: 55 }
+            { x: 5,  y: 50 },  // start
+            { x: 25, y: 20 },  // first peak
+            { x: 45, y: 70 },  // valley
+            { x: 65, y: 25 },  // second peak
+            { x: 85, y: 60 },  // end dip
           ];
           
           return (
@@ -83,9 +87,9 @@ export const Slide10BasicPrep = ({ slide }: { slide: SlideContent }) => {
               }}
             >
               <div className="w-8 h-8 rounded-full bg-sunrise border-4 border-near-black" />
-              <div className="bg-near-black/80 px-4 py-2 rounded-lg border border-white/10 shadow-xl whitespace-nowrap text-xl font-bold font-display">
+              <span className="whitespace-nowrap text-xl font-bold font-display text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 {pt}
-              </div>
+              </span>
             </motion.div>
           );
         })}
