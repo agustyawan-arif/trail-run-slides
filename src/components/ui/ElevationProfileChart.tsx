@@ -8,8 +8,8 @@ export const ElevationProfileChart = ({ step }: { step: number }) => {
   const routeMapping = [
     { sourceName: 'Suunto Running Route',         color: '#6E9FB2', label: 'Semanggi Loop' },
     { sourceName: 'Cisadon Trail',                color: '#8DA37A', label: 'Cisadon Trail' },
-    { sourceName: 'Bandung Ultra 100 - Jayagiri', color: '#F28C52', label: 'Jayagiri 27K' },
-    { sourceName: 'Semarang Regency Trail Run',   color: '#F3F0E8', label: 'Merbabu Sky Race' },
+    { sourceName: 'Bandung Ultra 100 - Jayagiri', color: '#EF4444', label: 'Jayagiri 27K' },
+    { sourceName: 'Semarang Regency Trail Run',   color: '#F28C52', label: 'Merbabu Sky Race' },
   ];
 
   const routes = useMemo(() => routeMapping.map((r, i) => {
