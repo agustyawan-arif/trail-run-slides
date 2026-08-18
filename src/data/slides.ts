@@ -130,7 +130,7 @@ export const slides: SlideContent[] = [
     id: '21-full-circle',
     type: 'cover',
     title: 'Naik Gunung Kok Lari?',
-    speakerNotes: 'Kalau suatu hari nanti teman-teman melihat orang sedang lari di gunung… mungkin sekarang sudah sedikit lebih paham kenapa mereka memilih melakukannya.'
+    speakerNotes: 'Kalau road running menguji kecepatan, trail running menguji kedewasaan kita dalam mengukur kemampuan diri sendiri.'
   },
   {
     id: '22-myth-vs-fact',
