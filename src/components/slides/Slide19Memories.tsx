@@ -26,15 +26,40 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
   }, undefined, { capture: true });
 
   const moments = [
-    { label: "Panorama alam & ketinggian", span: "col-span-2 row-span-2" },
-    { label: "\"Dikit lagi mas!\"", span: "col-span-2 row-span-1" },
-    { label: "Penyelamat di water station", span: "col-span-2 row-span-1" },
-    { label: "Berdamai dengan diri sendiri", span: "col-span-2 row-span-1" },
-    { label: "Rasa syukur di garis finis", span: "col-span-2 row-span-1" },
+    { 
+      label: "Panorama Alam & Ketinggian", 
+      photo: "/assets/photos/memory-1.jpg", 
+      photoPos: "object-center",
+      span: "col-span-2 row-span-1" 
+    },
+    { 
+      label: "\"Dikit Lagi Mas!\" & Solidaritas", 
+      photo: "/assets/photos/memory-3.jpg", 
+      photoPos: "object-[center_25%]",
+      span: "col-span-2 row-span-1" 
+    },
+    { 
+      label: "Penyelamat di Water Station", 
+      photo: "/assets/photos/memory-2.jpg", 
+      photoPos: "object-center",
+      span: "col-span-2 row-span-1" 
+    },
+    { 
+      label: "Berdamai dengan Diri Sendiri", 
+      photo: "/assets/photos/memory-4.jpg", 
+      photoPos: "object-[center_35%]",
+      span: "col-span-3 row-span-1" 
+    },
+    { 
+      label: "Rasa Syukur di Garis Finis", 
+      photo: "/assets/photos/memory-5.jpg", 
+      photoPos: "object-[center_20%]",
+      span: "col-span-3 row-span-1" 
+    },
   ];
 
   return (
-    <div className="absolute inset-0 bg-near-black flex flex-col p-8 md:p-16 lg:p-24 overflow-hidden">
+    <div className="absolute inset-0 bg-near-black flex flex-col p-8 md:p-12 lg:p-16 overflow-hidden">
       
       <AnimatePresence mode="wait">
         {step === 0 ? (
@@ -56,24 +81,31 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
              initial={{ opacity: 0 }}
              animate={{ opacity: 1 }}
              transition={{ duration: 1 }}
-             className="flex-1 grid grid-cols-4 grid-rows-3 gap-4"
+             className="flex-1 grid grid-cols-6 grid-rows-2 gap-4 my-auto h-full max-h-[82vh]"
            >
               {moments.map((moment, i) => {
                  const isVisible = step > i;
                  return (
                    <motion.div
                      key={i}
-                     initial={{ opacity: 0, scale: 0.9 }}
-                     animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.9 }}
-                     transition={{ duration: 0.8, ease: "easeOut" }}
-                     className={`bg-forest/50 rounded-xl border border-white/10 relative overflow-hidden flex items-end p-6 ${moment.span}`}
+                     initial={{ opacity: 0, scale: 0.95 }}
+                     animate={{ opacity: isVisible ? 1 : 0, scale: isVisible ? 1 : 0.95 }}
+                     transition={{ duration: 0.7, ease: "easeOut" }}
+                     className={`bg-forest/40 rounded-2xl border border-white/15 relative overflow-hidden flex items-end p-6 group ${moment.span}`}
                    >
-                      {/* Photo Placeholder */}
-                      <div className="absolute inset-0 bg-stone/5 flex items-center justify-center opacity-30">
-                        <span className="font-mono text-xs uppercase tracking-widest text-white/50">Photo Placeholder</span>
-                      </div>
+                      {/* Photo Background */}
+                      {moment.photo && (
+                        <img 
+                          src={moment.photo} 
+                          alt={moment.label}
+                          className={`absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 pointer-events-none ${moment.photoPos}`}
+                        />
+                      )}
                       
-                      <h3 className="text-2xl md:text-3xl font-display font-bold text-warm-white relative z-10 drop-shadow-md">
+                      {/* Dark Gradient Overlay for Readability */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-near-black/95 via-near-black/40 to-transparent" />
+                      
+                      <h3 className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-warm-white relative z-10 drop-shadow-lg leading-snug">
                         {moment.label}
                       </h3>
                    </motion.div>
@@ -83,7 +115,7 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
         )}
       </AnimatePresence>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
         <StepDots current={step} total={5} />
       </div>
     </div>
