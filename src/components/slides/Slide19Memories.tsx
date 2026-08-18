@@ -12,7 +12,7 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
   useEventListener('keydown', (e: KeyboardEvent) => {
     if (isOverview) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
-      if (step < 6) {
+      if (step < 5) {
         e.stopPropagation();
         setStep(prev => prev + 1);
       }
@@ -26,12 +26,11 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
   }, undefined, { capture: true });
 
   const moments = [
-    { label: "Sunrise", span: "col-span-2 row-span-2" },
-    { label: "Kabut", span: "col-span-1 row-span-2" },
-    { label: "Volunteer", span: "col-span-1 row-span-1" },
-    { label: "Pelari lain", span: "col-span-1 row-span-1" },
-    { label: "View", span: "col-span-1 row-span-2" },
-    { label: "Obrolan tanjakan", span: "col-span-2 row-span-1" },
+    { label: "Panorama alam & ketinggian", span: "col-span-2 row-span-2" },
+    { label: "\"Dikit lagi mas!\"", span: "col-span-2 row-span-1" },
+    { label: "Penyelamat di water station", span: "col-span-2 row-span-1" },
+    { label: "Berdamai dengan diri sendiri", span: "col-span-2 row-span-1" },
+    { label: "Rasa syukur di garis finis", span: "col-span-2 row-span-1" },
   ];
 
   return (
@@ -85,7 +84,7 @@ export const Slide19Memories = ({ slide }: { slide: SlideContent }) => {
       </AnimatePresence>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <StepDots current={step} total={6} />
+        <StepDots current={step} total={5} />
       </div>
     </div>
   );
