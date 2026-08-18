@@ -124,7 +124,7 @@ export const slides: SlideContent[] = [
     id: '20-hardest-point',
     type: 'quote',
     title: 'Titik Terberat',
-    speakerNotes: 'Di sini saya sempat berhenti.\n\n[Pause]\n\n…buat ngatur napas.\n\n(Story points: capek, mental, pengen lanjut vs pengen berhenti, akhirnya tetap lanjut)'
+    speakerNotes: 'Ada momen fisik udah habis...\n\n[Pause]\n\n…yang tersisa cuma niat buat nyelesaiin.\n\n(Story points: capek luar biasa, mental diuji, dorongan hati untuk tetap melangkah sampai finis)'
   },
   {
     id: '21-full-circle',
